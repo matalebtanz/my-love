@@ -10,6 +10,10 @@ app = Flask(__name__,
             
 app.secret_key = "love-site-secret-key-2025"
 
+# تنظیمات مهم برای کارکرد صحیح Session روی HTTPS (محیط Render)
+app.config['SESSION_COOKIE_SECURE'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+
 VALID_PASSWORDS = {
     "8/3/1405", "8-3-1405", "8.3.1405",
     "1405/3/8", "1405-3-8", "1405.3.8",
