@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Little Moon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="lock-body">
+    <div id="stars"></div>
+    <div id="hearts-bg"></div>
+    
+    <div class="lock-container">
+        <div class="floating-heart">💖</div>
+        <h1 class="lock-title">یه راز کوچیک...</h1>
+        <p class="lock-subtitle">برای دیدنش باید رمز رو بدونی 🌙</p>
+        <div class="input-wrapper">
+            <input type="text" id="password-input" placeholder="رمز رو وارد کن..." autocomplete="off">
+            <button id="unlock-btn">باز کن ✨</button>
+        </div>
+        <p id="error-msg" class="error-msg"></p>
+        <div class="hint">💡 یه تاریخ خاص</div>
+    </div>
+
+    <!-- پلیر -->
+    <div class="music-player" id="music-player">
+        <button id="play-pause-btn">▶</button>
+        <div class="music-info">
+            <span class="music-title">Play Music</span>
+            <span class="music-artist">Saghi-The don</span>
+            <div class="volume-container">
+                <span class="volume-icon">🔊</span>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+            </div>
+        </div>
+    </div>
+    
+    <audio id="bg-music" loop>
+        <source src="/music" type="audio/mpeg">
+    </audio>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
