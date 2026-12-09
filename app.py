@@ -1,7 +1,13 @@
 import os
 from flask import Flask, render_template, request, jsonify, redirect, url_for, session, send_from_directory
 
-app = Flask(__name__)
+# مسیر دقیق و مطلق پوشه‌های templates و static
+base_dir = os.path.abspath(os.path.dirname(__file__))
+
+app = Flask(__name__, 
+            template_folder=os.path.join(base_dir, 'templates'),
+            static_folder=os.path.join(base_dir, 'static'))
+            
 app.secret_key = "love-site-secret-key-2025"
 
 VALID_PASSWORDS = {
@@ -32,11 +38,11 @@ def love_page():
         return redirect(url_for("home"))
     return render_template("love.html")
 
-# مسیر اختصاصی برای پخش موزیک بدون مشکل پسوند
 @app.route("/music")
 def serve_music():
-    directory = os.path.join(app.root_path, 'static')
+    directory = os.path.join(base_dir, 'static')
     return send_from_directory(directory, 'music.mp3')
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=False, host="0.0.0.0", port=port)
